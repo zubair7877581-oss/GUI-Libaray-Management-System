@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/">
+    <file>icons/library.png</file>
+    <file>icons/books.png</file>
+    <file>icons/users.png</file>
+    <file>icons/records.png</file>
+  </qresource>
+</RCC>

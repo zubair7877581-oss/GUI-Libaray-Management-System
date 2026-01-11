@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>850</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>📚 Elite Library Pro | 5-Minute Borrow System</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Main Window Styling */
+QMainWindow {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Card Widgets */
+QFrame#loginCard, QFrame#adminCard, QFrame#userCard {
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+}
+
+/* Table Styling */
+QTableWidget {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    gridline-color: #e8e8e8;
+    font-size: 11pt;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+QTableWidget::item:selected {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+QHeaderView::section {
+    background-color: #1976d2;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    border: none;
+    font-size: 10pt;
+}
+
+/* Button Styling */
+QPushButton {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 11pt;
+    border: none;
+    min-height: 40px;
+}
+
+QPushButton#loginButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1976d2, stop:1 #1565c0);
+    color: white;
+    font-size: 12pt;
+}
+
+QPushButton#loginButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1565c0, stop:1 #0d47a1);
+}
+
+QPushButton#logoutButton, QPushButton#logoutButton_2 {
+    background-color: #f44336;
+    color: white;
+}
+
+QPushButton#logoutButton:hover, QPushButton#logoutButton_2:hover {
+    background-color: #d32f2f;
+}
+
+QPushButton#addBookButton, QPushButton#addUserButton {
+    background-color: #4caf50;
+    color: white;
+}
+
+QPushButton#addBookButton:hover, QPushButton#addUserButton:hover {
+    background-color: #388e3c;
+}
+
+QPushButton#removeBookButton, QPushButton#borrowBookButton {
+    background-color: #2196f3;
+    color: white;
+}
+
+QPushButton#removeBookButton:hover, QPushButton#borrowBookButton:hover {
+    background-color: #1976d2;
+}
+
+QPushButton#returnBookButton {
+    background-color: #ff9800;
+    color: white;
+}
+
+QPushButton#returnBookButton:hover {
+    background-color: #f57c00;
+}
+
+QPushButton#showBooksButton, QPushButton#showBooksButton_2,
+QPushButton#showMyBooksButton, QPushButton#showRecordsButton {
+    background-color: #9c27b0;
+    color: white;
+}
+
+QPushButton#showBooksButton:hover, QPushButton#showBooksButton_2:hover,
+QPushButton#showMyBooksButton:hover, QPushButton#showRecordsButton:hover {
+    background-color: #7b1fa2;
+}
+
+/* Input Fields */
+QLineEdit, QSpinBox, QComboBox {
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 11pt;
+    background-color: white;
+}
+
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border-color: #2196f3;
+    background-color: #f8fdff;
+}
+
+/* Tab Widget */
+QTabWidget::pane {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: white;
+    margin-top: 5px;
+}
+
+QTabBar::tab {
+    background-color: #f5f5f5;
+    color: #666;
+    padding: 12px 24px;
+    margin-right: 4px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    color: #1976d2;
+    border-bottom: 3px solid #1976d2;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #e8e8e8;
+}
+
+/* Labels */
+QLabel {
+    font-size: 10pt;
+}
+
+QLabel#titleLabel {
+    font-size: 24pt;
+    font-weight: bold;
+    color: #1976d2;
+    padding: 20px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1976d2, stop:1 #4a148c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+QLabel#welcomeLabel, QLabel#userWelcomeLabel {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #333;
+    padding: 10px;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    border-left: 5px solid #1976d2;
+}
+
+QLabel#timeLimitLabel {
+    font-size: 12pt;
+    color: #ff9800;
+    font-weight: bold;
+    padding: 8px;
+    background-color: #fff3e0;
+    border-radius: 6px;
+    border-left: 4px solid #ff9800;
+}
+
+QLabel#loginTitleLabel {
+    font-size: 18pt;
+    font-weight: bold;
+    color: #1976d2;
+}
+
+/* List Widget */
+QListWidget {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 11pt;
+}
+
+QListWidget::item {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+QListWidget::item:selected {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+/* Status Label */
+QLabel#statusLabel {
+    font-size: 11pt;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* Scroll Bars */
+QScrollBar:vertical {
+    border: none;
+    background-color: #f5f5f5;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #bdbdbd;
+    border-radius: 6px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #9e9e9e;
+}
+
+/* Timer Label */
+QLabel#timerLabel {
+    font-size: 10pt;
+    color: #666;
+    font-style: italic;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="titleLabel">
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;text-align:center;&quot;&gt;
+  &lt;span style=&quot;font-size:28pt; font-weight:bold; background:linear-gradient(90deg, #1976d2, #4a148c); -webkit-background-clip:text; -webkit-text-fill-color:transparent;&quot;&gt;🏛️ ELITE LIBRARY PRO&lt;/span&gt;
+  &lt;br/&gt;
+  &lt;span style=&quot;font-size:14pt; color:#666;&quot;&gt;Premium 5-Minute Borrow System | Intelligent Book Management&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="loginPage">
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QFrame" name="loginCard">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>350</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>500</width>
+            <height>400</height>
+           </size>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_10">
+           <item>
+            <widget class="QLabel" name="loginTitleLabel">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;text-align:center;&quot;&gt;
+  &lt;span style=&quot;font-size:24pt;&quot;&gt;🔐&lt;/span&gt;
+  &lt;br/&gt;
+  &lt;span style=&quot;font-size:20pt; font-weight:bold;&quot;&gt;Secure Login&lt;/span&gt;
+  &lt;br/&gt;
+  &lt;span style=&quot;font-size:11pt; color:#666;&quot;&gt;Access your library account&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="formLayout">
+             <item row="0" column="0" colspan="2">
+              <widget class="QLabel" name="label">
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;span style=&quot;font-size:11pt; font-weight:bold;&quot;&gt;👤 Username:&lt;/span&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0" colspan="2">
+              <widget class="QLabel" name="label_2">
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;span style=&quot;font-size:11pt; font-weight:bold;&quot;&gt;🔒 Password:&lt;/span&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0" colspan="2">
+              <widget class="QLineEdit" name="passwordInput">
+               <property name="echoMode">
+                <enum>QLineEdit::EchoMode::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>Enter your password</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0" colspan="2">
+              <widget class="QLineEdit" name="usernameInput">
+               <property name="placeholderText">
+                <string>Enter your username</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPushButton" name="loginButton">
+             <property name="text">
+              <string>🚀 Login to Dashboard</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="statusLabel">
+             <property name="text">
+              <string/>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="adminPage">
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <widget class="QFrame" name="adminCard">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_11">
+           <item>
+            <widget class="QLabel" name="welcomeLabel">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;padding: 10px;&quot;&gt;
+  &lt;span style=&quot;font-size:16pt;&quot;&gt;👑&lt;/span&gt;
+  &lt;span style=&quot;font-size:14pt; font-weight:bold;&quot;&gt; Welcome, Administrator&lt;/span&gt;
+  &lt;br/&gt;
+  &lt;span style=&quot;font-size:11pt; color:#666;&quot;&gt;Full system control and management privileges&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTabWidget" name="tabWidget">
+             <property name="currentIndex">
+              <number>0</number>
+             </property>
+             <widget class="QWidget" name="booksTab">
+              <attribute name="title">
+               <string>📚 Book Management</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_4">
+               <item>
+                <widget class="QFrame" name="frame">
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Shadow::Sunken</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout">
+                  <item>
+                   <widget class="QLabel" name="label_3">
+                    <property name="text">
+                     <string>📖 Title:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="bookTitleInput">
+                    <property name="placeholderText">
+                     <string>Enter book title</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_4">
+                    <property name="text">
+                     <string>✍️ Author:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="bookAuthorInput">
+                    <property name="placeholderText">
+                     <string>Enter author name</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_5">
+                    <property name="text">
+                     <string>🔢 Quantity:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QSpinBox" name="bookQuantityInput">
+                    <property name="minimum">
+                     <number>1</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100</number>
+                    </property>
+                    <property name="value">
+                     <number>1</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="addBookButton">
+                    <property name="text">
+                     <string>➕ Add Book</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="removeBookButton">
+                    <property name="text">
+                     <string>🗑️ Remove Selected</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="booksTable"/>
+               </item>
+               <item>
+                <widget class="QPushButton" name="showBooksButton">
+                 <property name="text">
+                  <string>🔄 Refresh Books List</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="usersTab">
+              <attribute name="title">
+               <string>👥 User Management</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_5">
+               <item>
+                <widget class="QFrame" name="frame_2">
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Shadow::Sunken</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_2">
+                  <item>
+                   <widget class="QLabel" name="label_6">
+                    <property name="text">
+                     <string>👤 Username:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="newUsernameInput">
+                    <property name="placeholderText">
+                     <string>Enter new username</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_7">
+                    <property name="text">
+                     <string>🔒 Password:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLineEdit" name="newPasswordInput">
+                    <property name="placeholderText">
+                     <string>Enter password</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_8">
+                    <property name="text">
+                     <string>🎭 Role:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QComboBox" name="roleComboBox">
+                    <item>
+                     <property name="text">
+                      <string>Administrator</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Member</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="addUserButton">
+                    <property name="text">
+                     <string>➕ Add User</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QListWidget" name="usersList"/>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="recordsTab">
+              <attribute name="title">
+               <string>📋 Borrow Records</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_6">
+               <item>
+                <widget class="QFrame" name="frame_3">
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Shadow::Sunken</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_3">
+                  <item>
+                   <widget class="QLabel" name="label_9">
+                    <property name="font">
+                     <font>
+                      <pointsize>10</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>📊 All Borrow Transactions</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="showRecordsButton">
+                    <property name="text">
+                     <string>🔄 Refresh Records</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="recordsTable">
+                 <column>
+                  <property name="text">
+                   <string>User</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Book ID</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Borrow Time</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Returned</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Status</string>
+                  </property>
+                 </column>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="logoutButton">
+             <property name="text">
+              <string>🚪 Logout</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="userPage">
+       <layout class="QVBoxLayout" name="verticalLayout_7">
+        <item>
+         <widget class="QFrame" name="userCard">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_12">
+           <item>
+            <widget class="QLabel" name="userWelcomeLabel">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;padding: 10px;&quot;&gt;
+  &lt;span style=&quot;font-size:16pt;&quot;&gt;👋&lt;/span&gt;
+  &lt;span style=&quot;font-size:14pt; font-weight:bold;&quot;&gt; Welcome, Member&lt;/span&gt;
+  &lt;br/&gt;
+  &lt;span style=&quot;font-size:11pt; color:#666;&quot;&gt;Browse, borrow and manage your books&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="timeLimitLabel">
+             <property name="text">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;padding: 8px; text-align: center;&quot;&gt;
+  ⏰ &lt;span style=&quot;font-weight:bold;&quot;&gt;Borrow Time Limit:&lt;/span&gt; 
+  &lt;span style=&quot;color:#ff9800; font-weight:bold;&quot;&gt;5 minutes&lt;/span&gt; | 
+  ⚡ &lt;span style=&quot;color:#4caf50;&quot;&gt;Quick Return System&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTabWidget" name="userTabWidget">
+             <property name="currentIndex">
+              <number>0</number>
+             </property>
+             <widget class="QWidget" name="browseTab">
+              <attribute name="title">
+               <string>🔍 Browse &amp; Borrow</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_8">
+               <item>
+                <widget class="QFrame" name="frame_4">
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Shadow::Sunken</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_4">
+                  <item>
+                   <widget class="QLabel" name="label_10">
+                    <property name="font">
+                     <font>
+                      <pointsize>10</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>📚 Available Books Collection</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_2">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="showBooksButton_2">
+                    <property name="text">
+                     <string>🔄 Refresh List</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="booksTable_2">
+                 <column>
+                  <property name="text">
+                   <string>ID</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Title</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Author</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Available</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Status</string>
+                  </property>
+                 </column>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="borrowBookButton">
+                 <property name="text">
+                  <string>📥 Borrow Selected Book</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="myBooksTab">
+              <attribute name="title">
+               <string>📖 My Books</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_9">
+               <item>
+                <widget class="QFrame" name="frame_5">
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Shadow::Sunken</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_5">
+                  <item>
+                   <widget class="QLabel" name="label_11">
+                    <property name="font">
+                     <font>
+                      <pointsize>10</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>🎒 Currently Borrowed Books</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_3">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="showMyBooksButton">
+                    <property name="text">
+                     <string>🔄 Refresh My Books</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="myBooksTable">
+                 <column>
+                  <property name="text">
+                   <string>ID</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Title</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Time Left</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Status</string>
+                  </property>
+                 </column>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="returnBookButton">
+                 <property name="text">
+                  <string>📤 Return Selected Book</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="logoutButton_2">
+             <property name="text">
+              <string>🚪 Logout</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="footerLabel">
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;div style=&quot;text-align:center; color:#666; font-size:9pt; padding:10px;&quot;&gt;
+  🏛️ &lt;b&gt;Elite Library Pro v2.0&lt;/b&gt; | ⚡ 5-Minute Smart Borrow System | 
+  📞 Support: library@elite.com | © 2024 All Rights Reserved
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
